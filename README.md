@@ -7,7 +7,8 @@ A FastAPI-based service that provides BM25 search functionality using OpenSearch
 - **FastAPI**: REST API backend with automatic OpenAPI documentation
 - **PostgreSQL**: Document metadata storage with JSONB support
 - **OpenSearch**: BM25 search engine for full-text search
-- **Docker**: Containerized deployment with Docker Compose
+- **Docker**: Fully containerized deployment with Docker Compose
+- **Make**: Simple command interface for all operations
 - **Alembic**: Database migrations management
 
 ## Features
@@ -15,24 +16,26 @@ A FastAPI-based service that provides BM25 search functionality using OpenSearch
 - ✅ Full CRUD operations for documents
 - ✅ BM25-based search using OpenSearch
 - ✅ PostgreSQL for reliable data storage
-- ✅ Docker containerization
+- ✅ Fully containerized with Docker
+- ✅ Make-based command interface
 - ✅ Database migrations with Alembic
 - ✅ Comprehensive test suite
 - ✅ Automatic API documentation
 - ✅ Input validation with Pydantic
 - ✅ Error handling and logging
+- ✅ Health checks and monitoring
 
-## 🚀 **Ready to Use!**
+## 🚀 **Quick Start**
 
-**No local Python environment required!** This project is fully containerized with Docker.
-
-### **Quick Start (Docker Only):**
+### **Quick Start (Docker + Make):**
 ```bash
-# Start everything in one command
-docker compose up -d
+# Complete setup for new users
+make quickstart
 
-# Access the API
-curl http://localhost:8000/docs
+# Or step by step:
+make build    # Build Docker images
+make up       # Start all services
+make migrate  # Run database migrations
 ```
 
 ### **What's Included:**
@@ -41,6 +44,7 @@ curl http://localhost:8000/docs
 - ✅ **FastAPI Application** - REST API with auto-documentation
 - ✅ **Database Migrations** - Automatic schema setup
 - ✅ **Health Checks** - Service monitoring
+- ✅ **Make Commands** - Simple interface for all operations
 
 ### **Access Points:**
 - **API**: http://localhost:8000
@@ -49,20 +53,20 @@ curl http://localhost:8000/docs
 
 ## Quick Start
 
-### 🐳 **Docker Setup (Recommended)**
-
-**No local Python environment needed!** Everything runs in Docker containers.
+### 🐳 **Docker + Make Setup**
 
 ```bash
 # Clone the repository
 git clone <repository-url>
 cd bm25-search
 
-# Start all services (PostgreSQL, OpenSearch, FastAPI)
-docker compose up -d
+# Complete setup for new users (builds, starts, migrates)
+make quickstart
 
-# Check status
-docker compose ps
+# Or step by step:
+make build    # Build Docker images
+make up       # Start all services
+make migrate  # Run database migrations
 ```
 
 **What's running:**
@@ -75,43 +79,55 @@ docker compose ps
 - **Documentation**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
 
-### 🔧 **Alternative: Startup Scripts**
-
-If you prefer automated setup:
+### 📋 **Available Make Commands**
 
 ```bash
-# Option 1: Primary startup script
-./start.sh
+# Service management
+make up          # Start all services
+make down        # Stop all services
+make restart     # Restart all services
+make status      # Show service status
+make logs        # View all logs
+make health      # Check service health
 
-# Option 2: Alternative startup script (if package issues)
-./start-alt.sh
+# Development
+make dev         # Start in development mode (hot reload)
+make shell       # Open shell in app container
+make test        # Run tests
+make test-api    # Test API endpoints
+
+# Database operations
+make migrate           # Run migrations
+make migrate-create    # Create new migration
+make migrate-history   # Show migration history
+make reset-db         # Reset database (WARNING: deletes data)
+
+# Code quality
+make format      # Format code with black/isort
+make lint        # Run linting checks
+
+# Cleanup
+make clean       # Remove containers and volumes
+make clean-all   # Remove everything (containers, images, volumes)
 ```
 
-### 💻 **Manual Development Setup**
+### 🔧 **Development Workflow**
 
-**Only if you want to run FastAPI locally** (still need Docker for PostgreSQL/OpenSearch):
+For active development:
 
-1. **Start database services:**
-   ```bash
-   docker compose up -d postgres opensearch
-   ```
+```bash
+# Start services in development mode
+make dev
 
-2. **Set up local Python environment:**
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+# In another terminal, run tests
+make test
 
-3. **Run database migrations:**
-   ```bash
-   alembic upgrade head
-   ```
+# Check logs
+make logs-app
 
-4. **Start FastAPI locally:**
-   ```bash
-   uvicorn app.main:app --reload
-   ```
+# Format code
+make format
+```
 
 ## API Endpoints
 
@@ -174,41 +190,69 @@ curl -X PUT "http://localhost:8000/api/v1/documents/{document_id}" \
 
 ## Development
 
-### Install Development Dependencies
+### 🐳 **Docker-based Development**
+
+### **Run Tests**
 
 ```bash
-pip install -e ".[dev]"
+# Run all tests
+make test
+
+# Run tests with verbose output
+make test-verbose
+
+# Run tests with coverage
+make test-coverage
 ```
 
-### Run Tests
+### **Code Formatting**
 
 ```bash
-pytest
+# Format code using black and isort
+make format
+
+# Run linting checks
+make lint
 ```
 
-### Code Formatting
+### **Database Migrations**
 
 ```bash
-black .
-isort .
+# Create a new migration
+make migrate-create MESSAGE="Description of changes"
+
+# Apply migrations
+make migrate
+
+# Show migration history
+make migrate-history
+
+# Downgrade to specific revision
+make migrate-downgrade REVISION="revision_id"
 ```
 
-### Type Checking
+### **Development Mode**
+
+For active development with hot reload:
 
 ```bash
-mypy .
+# Start in development mode
+make dev
+
+# This runs the app with --reload flag for hot reloading
 ```
 
-### Database Migrations
+### **Debugging**
 
-Create a new migration:
 ```bash
-alembic revision --autogenerate -m "Description of changes"
-```
+# Open shell in app container
+make shell
 
-Apply migrations:
-```bash
-alembic upgrade head
+# View logs
+make logs-app
+
+# Check service health
+make health
 ```
 
 ## Environment Variables
@@ -258,55 +302,74 @@ bm25-search/
 ├── documentation/          # Project documentation
 ├── docker-compose.yml      # Docker services
 ├── Dockerfile             # Application container
+├── Makefile               # Make commands for Docker operations
 ├── pyproject.toml         # Python dependencies
 └── README.md              # This file
 ```
 
 ## Troubleshooting
 
-### Package Installation Issues
+### **Docker Issues**
 
-If you encounter package discovery errors with `pip install -e .`:
-
-```bash
-# Use the alternative startup script
-./start-alt.sh
-
-# Or install from requirements.txt directly
-pip install -r requirements.txt
-```
-
-### Missing Dependencies
-
-If you get import errors for specific packages:
-
-```bash
-# Install psycopg2 separately
-pip install psycopg2-binary
-
-# Install OpenSearch client
-pip install opensearch-py
-```
-
-### Docker Issues
-
-- **Docker Compose not found**: Try `docker compose up -d` (newer Docker versions)
 - **Port conflicts**: Make sure ports 5432, 9200, and 8000 are available
-- **Permission issues**: Run `sudo docker-compose up -d` if needed
+- **Permission issues**: Run `sudo make up` if needed
+- **Docker Compose not found**: Try `docker compose up -d` (newer Docker versions)
 
-### Database Connection Issues
+### **Service Health**
 
-- **PostgreSQL not running**: Start PostgreSQL service or use Docker
-- **Database doesn't exist**: Create database `bm25_search` in PostgreSQL
-- **Connection string**: Check `DATABASE_URL` in your environment
+```bash
+# Check if all services are healthy
+make health
 
-### OpenSearch Issues
+# View service status
+make status
 
-- **OpenSearch not running**: Start OpenSearch service or use Docker
-- **Connection refused**: Check `OPENSEARCH_URL` in your environment
-- **Index creation failed**: Ensure OpenSearch is fully started before running migrations
+# Check logs for issues
+make logs
+```
 
-For detailed troubleshooting, see [MANUAL_SETUP.md](MANUAL_SETUP.md).
+### **Database Issues**
+
+```bash
+# Reset database (WARNING: deletes all data)
+make reset-db
+
+# Check database logs
+make logs-db
+
+# Open database shell
+make shell-db
+```
+
+### **OpenSearch Issues**
+
+```bash
+# Check OpenSearch logs
+make logs-search
+
+# Test OpenSearch connection
+curl http://localhost:9200/_cluster/health
+```
+
+### **Application Issues**
+
+```bash
+# Check application logs
+make logs-app
+
+# Restart application
+make restart
+
+# Open shell in app container for debugging
+make shell
+```
+
+### **Common Solutions**
+
+1. **Services won't start**: Run `make clean` then `make up`
+2. **Migration errors**: Run `make reset-db` to start fresh
+3. **Port conflicts**: Stop other services using ports 5432, 9200, 8000
+4. **Permission issues**: Use `sudo` with make commands
 
 ## Contributing
 

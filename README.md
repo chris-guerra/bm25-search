@@ -22,65 +22,85 @@ A FastAPI-based service that provides BM25 search functionality using OpenSearch
 - ✅ Input validation with Pydantic
 - ✅ Error handling and logging
 
-## ✅ **Issue Resolved!**
+## 🚀 **Ready to Use!**
 
-The SQLAlchemy metadata conflict has been fixed. The service is now ready to run!
+**No local Python environment required!** This project is fully containerized with Docker.
 
-### **What was fixed:**
-- **SQLAlchemy metadata conflict**: Renamed the database field from `metadata` to `document_metadata` to avoid conflicts with SQLAlchemy's reserved `metadata` attribute
-- **Package discovery issues**: Fixed `pyproject.toml` configuration and provided `requirements.txt` as fallback
-- **Missing dependencies**: All dependencies now install correctly
-- **Port conflicts**: Added fallback to port 8001 if 8000 is busy
-
-### **Ready to use:**
+### **Quick Start (Docker Only):**
 ```bash
-# Quick start (recommended)
-./start-alt.sh
+# Start everything in one command
+docker compose up -d
 
-# Or manual setup
-source .venv/bin/activate
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+# Access the API
+curl http://localhost:8000/docs
 ```
 
-The service will be available at:
-- **API**: http://localhost:8000 (or http://localhost:8001 if 8000 is busy)
+### **What's Included:**
+- ✅ **PostgreSQL Database** - Fully configured in Docker
+- ✅ **OpenSearch Search Engine** - BM25 search capabilities  
+- ✅ **FastAPI Application** - REST API with auto-documentation
+- ✅ **Database Migrations** - Automatic schema setup
+- ✅ **Health Checks** - Service monitoring
+
+### **Access Points:**
+- **API**: http://localhost:8000
 - **Documentation**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
 
 ## Quick Start
 
-### Option 1: Using the startup script (Recommended)
+### 🐳 **Docker Setup (Recommended)**
+
+**No local Python environment needed!** Everything runs in Docker containers.
 
 ```bash
 # Clone the repository
 git clone <repository-url>
 cd bm25-search
 
-# Run the startup script
-./start.sh
+# Start all services (PostgreSQL, OpenSearch, FastAPI)
+docker compose up -d
+
+# Check status
+docker compose ps
 ```
 
-### Option 2: Using the alternative startup script
+**What's running:**
+- ✅ **PostgreSQL Database** - Port 5432
+- ✅ **OpenSearch Search Engine** - Port 9200  
+- ✅ **FastAPI Application** - Port 8000
 
-If you encounter package discovery issues:
+**Access the service:**
+- **API**: http://localhost:8000
+- **Documentation**: http://localhost:8000/docs
+- **ReDoc**: http://localhost:8000/redoc
+
+### 🔧 **Alternative: Startup Scripts**
+
+If you prefer automated setup:
 
 ```bash
-# Run the alternative startup script
+# Option 1: Primary startup script
+./start.sh
+
+# Option 2: Alternative startup script (if package issues)
 ./start-alt.sh
 ```
 
-### Option 3: Manual setup
+### 💻 **Manual Development Setup**
 
-1. **Set up virtual environment:**
+**Only if you want to run FastAPI locally** (still need Docker for PostgreSQL/OpenSearch):
+
+1. **Start database services:**
+   ```bash
+   docker compose up -d postgres opensearch
+   ```
+
+2. **Set up local Python environment:**
    ```bash
    python -m venv .venv
    source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   pip install -e .
-   ```
-
-2. **Start services with Docker Compose:**
-   ```bash
-   docker-compose up -d
+   pip install -r requirements.txt
    ```
 
 3. **Run database migrations:**
@@ -88,15 +108,10 @@ If you encounter package discovery issues:
    alembic upgrade head
    ```
 
-4. **Start the FastAPI server:**
+4. **Start FastAPI locally:**
    ```bash
    uvicorn app.main:app --reload
    ```
-
-The service will be available at:
-- **API**: http://localhost:8000
-- **Documentation**: http://localhost:8000/docs
-- **ReDoc**: http://localhost:8000/redoc
 
 ## API Endpoints
 
